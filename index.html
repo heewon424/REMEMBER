@@ -1,0 +1,561 @@
+<!-- RE:MEMBER - Home -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>RE:MEMBER - 영원한 추모 공간</title>
+    <meta name="description" content="RE:MEMBER - 반려동물 메모리얼 AI 서비스. 다시 만나는 우리 아이, 영원한 추모 공간을 만들어 드립니다."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#fef9c3",
+                        "on-primary-container": "#676d7a",
+                        "on-primary-fixed": "#161c26",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "background": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary": "#595e6b",
+                        "on-tertiary-container": "#756c56",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#665e49",
+                        "on-primary-fixed-variant": "#414753",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dde2f1",
+                        "outline-variant": "#c6c6cc",
+                        "secondary": "#a16207",
+                        "outline": "#76777c",
+                        "on-secondary-container": "#713f12",
+                        "primary-fixed-dim": "#c1c6d5",
+                        "tertiary-fixed": "#eee1c7",
+                        "on-secondary-fixed": "#221b00",
+                        "inverse-primary": "#c1c6d5",
+                        "on-surface-variant": "#45474b",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#ebf0ff",
+                        "tertiary-fixed-dim": "#d1c5ac",
+                        "on-tertiary-fixed-variant": "#4e4633",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#211b0b",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#fef3c7",
+                        "on-secondary-fixed-variant": "#a16207",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#fde047",
+                        "surface-tint": "#595e6b",
+                        "tertiary-container": "#fcefd4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max-width": "1200px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
+        }
+        .material-symbols-outlined[data-weight="fill"] {
+            font-variation-settings: 'FILL' 1;
+        }
+        input[type="text"]:not(#chat-input), input[type="email"]:not(#chat-input), input[type="password"]:not(#chat-input), textarea {
+            border-radius: 16px !important;
+            border: 1px solid rgba(198, 198, 204, 0.4) !important;
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            padding: 14px 18px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        input[type="text"]:not(#chat-input):focus, input[type="email"]:not(#chat-input):focus, input[type="password"]:not(#chat-input):focus, textarea:focus {
+            border-color: #a16207 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 0 0 4px rgba(161, 98, 7, 0.12), 0 8px 16px rgba(161, 98, 7, 0.06) !important;
+            transform: translateY(-1px) !important;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-lg min-h-screen flex flex-col antialiased selection:bg-secondary-container selection:text-on-secondary-container">
+
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/20 shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)]">
+        <div class="max-w-container-max-width mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full">
+            <a href="index.html" class="text-headline-md font-headline-md font-bold tracking-tight text-primary no-underline">
+                RE:MEMBER
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a id="nav-ai-memorial" class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md hover:bg-white/10 transition-all duration-300 ease-out px-3 py-2 rounded-lg" href="#form-canvas">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md hover:bg-white/10 transition-all duration-300 ease-out px-3 py-2 rounded-lg" href="#reviews">이용후기</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md hover:bg-white/10 transition-all duration-300 ease-out px-3 py-2 rounded-lg" href="my-room.html">마이룸</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md hover:bg-white/10 transition-all duration-300 ease-out px-3 py-2 rounded-lg" href="partnership.html">제휴 문의</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <div class="hidden md:block">
+                    <a href="signup.html" class="bg-primary text-on-primary px-6 py-2 rounded-full text-label-md font-label-md hover:bg-primary/90 transition-colors inline-block">시작하기</a>
+                </div>
+                <!-- 모바일 햄버거 메뉴 버튼 -->
+                <button id="mobile-menu-btn" class="md:hidden text-primary focus:outline-none p-1">
+                    <span class="material-symbols-outlined text-[28px]" id="mobile-menu-icon">menu</span>
+                </button>
+            </div>
+        </div>
+        <!-- 모바일 메뉴 드롭다운 -->
+        <div id="mobile-dropdown" class="hidden md:hidden border-t border-outline-variant/20 bg-surface/95 backdrop-blur-xl absolute top-full left-0 w-full shadow-lg">
+            <div class="flex flex-col p-6 space-y-4">
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="#form-canvas" onclick="toggleMobileMenu()">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="#reviews" onclick="toggleMobileMenu()">이용후기</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="my-room.html" onclick="toggleMobileMenu()">마이룸</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="partnership.html" onclick="toggleMobileMenu()">제휴 문의</a>
+                <div class="border-t border-outline-variant/20 pt-4">
+                    <a href="signup.html" class="w-full bg-primary text-on-primary text-center py-3 rounded-full font-semibold block" onclick="toggleMobileMenu()">시작하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+
+        <!-- Hero Section -->
+        <section class="relative min-h-screen flex items-center justify-center pt-24 overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat opacity-60 mix-blend-multiply" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBE0LJGNpHn9thWfR25I9h9ph_gaN6AaHNWC5kSubs5vh-YToey1c_sNjjsHpiMJZLsRYg7A5jEiMRVoKo2R3ujQdDwIc0qOnTHWkkvcaatce2Iug7gQJ1edinIsdxWv_GCKJQfWxs2IAG9l49VT9WTNqTdRO_yIyU8a8GuH-WsT3KOiSqbuijLnF8jPhGF-ZlphUl4sE518MUwpGWKKWCYysJe5yS79Q0rYpQ79UxshUrS4MS74Kg3bi_1TCvLV_OzxNWHy7WdZis');"></div>
+            <!-- Gradient Overlay -->
+            <div class="absolute inset-0 z-0 bg-gradient-to-b from-surface/80 via-surface/40 to-background"></div>
+            <div class="relative z-10 container mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center gap-12 max-w-5xl">
+                <!-- 텍스트 영역 -->
+                <div class="flex-1 flex flex-col items-center md:items-start text-center md:text-left space-y-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/40 backdrop-blur-md border border-white/50 text-secondary text-label-md font-label-md">
+                        <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">pets</span>
+                        반려동물 · 반려인을 위한 AI 추모 서비스
+                    </div>
+                    <h1 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-primary tracking-tight leading-tight">
+                        다시 만나는 우리 아이,<br/>
+                        <span class="text-secondary">잘 지내고 있니?</span>
+                    </h1>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant max-w-xl opacity-90">
+                        무지개다리를 건넌 반려동물, 그리고 사랑하는 아이들의 기억을 영원히 간직하세요.<br/>
+                        AI가 만들어 주는 따뜻한 추모 공간에서 다시 만날 수 있습니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#form-canvas" class="group relative px-8 py-4 bg-gradient-to-r from-primary-container to-surface-container-highest rounded-full border border-white/50 backdrop-blur-md shadow-[0_8px_32px_-8px_rgba(112,93,0,0.2)] hover:shadow-[0_16px_48px_-12px_rgba(112,93,0,0.3)] transition-all duration-500 ease-out transform hover:-translate-y-1 no-underline">
+                            <div class="absolute inset-0 rounded-full border border-secondary/20 group-hover:border-secondary/50 transition-colors duration-500"></div>
+                            <span class="relative text-label-md font-label-md text-on-primary-container group-hover:text-secondary transition-colors duration-300 flex items-center gap-2">
+                                추모 공간 만들기
+                                <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                            </span>
+                        </a>
+                        <a href="my-room.html" class="px-8 py-4 bg-white/30 backdrop-blur-md rounded-full border border-white/50 text-label-md font-label-md text-primary hover:bg-white/50 transition-all duration-300 flex items-center gap-2 no-underline">
+                            <span class="material-symbols-outlined text-[18px]" style="font-variation-settings:'FILL' 1;">chat_bubble</span>
+                            마이룸 바로가기
+                        </a>
+                    </div>
+                </div>
+                <!-- 반려동물 사진 영역 -->
+                <div class="flex-shrink-0 w-full md:w-[420px]">
+                    <div class="relative">
+                        <div class="absolute -inset-4 bg-gradient-to-r from-secondary/20 to-primary/10 rounded-3xl blur-xl opacity-60"></div>
+                        <img src="img/hero_pet_memorial.png" alt="반려동물 추모 이미지" class="relative rounded-3xl w-full object-cover shadow-[0_32px_64px_-12px_rgba(44,62,80,0.15)] border border-white/60"/>
+                        <!-- 떠다니는 배지 -->
+                        <div class="absolute -bottom-4 -left-4 bg-white/80 backdrop-blur-md rounded-2xl px-4 py-3 shadow-lg border border-white flex items-center gap-2">
+                            <span class="material-symbols-outlined text-secondary text-[20px]" style="font-variation-settings:'FILL' 1;">favorite</span>
+                            <div>
+                                <p class="text-label-md font-label-md text-on-surface text-xs">지금도 함께해요</p>
+                                <p class="text-body-md font-body-md text-on-surface-variant text-xs">영원한 기억 속에서</p>
+                            </div>
+                        </div>
+                        <div class="absolute -top-4 -right-4 bg-white/80 backdrop-blur-md rounded-2xl px-4 py-3 shadow-lg border border-white">
+                            <p class="text-label-md font-label-md text-secondary text-xs">🐾 반려동물 전용</p>
+                            <p class="text-body-md font-body-md text-on-surface-variant text-xs">사람도 가능해요</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Process Section -->
+        <section class="py-32 bg-background relative z-10">
+            <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-20">
+                    <h2 class="text-headline-md font-headline-md text-primary mb-4">이용 방법</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant max-w-xl mx-auto">단 세 단계로 소중한 추모 공간을 만들 수 있어요. 따뜻하고 간단한 과정으로 함께 기억합니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <!-- Step 1 -->
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)] relative group hover:bg-white/60 transition-colors duration-500">
+                        <div class="absolute top-0 right-0 p-6 text-surface-variant opacity-20 text-6xl font-headline-lg group-hover:opacity-40 transition-opacity">01</div>
+                        <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-primary">
+                            <span class="material-symbols-outlined text-[32px]">cloud_upload</span>
+                        </div>
+                        <h3 class="text-headline-md font-headline-md text-on-surface mb-3 text-lg">추억 업로드</h3>
+                        <p class="text-body-md font-body-md text-on-surface-variant">우리 아이의 사진과 소중한 이야기를 올려주세요. 각각의 기억이 추모 공간의 조각이 됩니다.</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)] relative group hover:bg-white/60 transition-colors duration-500">
+                        <div class="absolute top-0 right-0 p-6 text-surface-variant opacity-20 text-6xl font-headline-lg group-hover:opacity-40 transition-opacity">02</div>
+                        <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-primary">
+                            <span class="material-symbols-outlined text-[32px]">auto_awesome</span>
+                        </div>
+                        <h3 class="text-headline-md font-headline-md text-on-surface mb-3 text-lg">추모 공간 생성</h3>
+                        <p class="text-body-md font-body-md text-on-surface-variant">AI가 소중한 기억을 담아 개인화된 추모 공간을 만들어 드려요. 우리 아이만을 위한 따뜻한 공간입니다.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="bg-surface-container-lowest/40 backdrop-blur-xl border border-white rounded-2xl p-8 shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)] relative group hover:bg-white/60 transition-colors duration-500">
+                        <div class="absolute top-0 right-0 p-6 text-surface-variant opacity-20 text-6xl font-headline-lg group-hover:opacity-40 transition-opacity">03</div>
+                        <div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center mb-6 text-primary">
+                            <span class="material-symbols-outlined text-[32px]">favorite</span>
+                        </div>
+                        <h3 class="text-headline-md font-headline-md text-on-surface mb-3 text-lg">따뜻한 대화</h3>
+                        <p class="text-body-md font-body-md text-on-surface-variant">언제든지 마이룸에서 우리 아이와 대화해 보세요. 보고 싶을 때마다 찾아올 수 있는 공간입니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- AI Memorial Form Section -->
+        <section id="form-canvas" class="py-32 bg-background relative z-10">
+            <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop flex flex-col items-center">
+                <!-- Header -->
+                <div class="text-center mb-16 max-w-2xl">
+                    <h2 class="text-headline-lg-mobile md:text-headline-lg font-headline-lg-mobile md:font-headline-lg text-on-surface mb-4">추모 공간 만들기</h2>
+                    <p class="text-body-lg font-body-lg text-on-surface-variant">우리 아이에 대해 알려주세요. AI가 세상에 하나뿐인 따뜻한 추모 공간을 만들어 드립니다.</p>
+                </div>
+                <!-- Form Canvas -->
+                <div class="w-full max-w-3xl bg-white/40 backdrop-blur-[20px] rounded-[32px] p-8 md:p-12 border border-white shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)] relative">
+                    <form action="#" class="space-y-[80px]" method="POST">
+                        <!-- Step 1: Profile -->
+                        <section class="space-y-8">
+                            <div class="flex items-center gap-4 mb-6">
+                                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary font-label-md text-label-md border border-white">1</div>
+                                <h3 class="text-headline-md font-headline-md text-on-surface">누구를 기억하고 싶으세요?</h3>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                                <div class="space-y-2">
+                                    <label class="block text-label-md font-label-md text-on-surface-variant" for="pet-name">이름</label>
+                                    <input class="w-full text-body-lg font-body-lg text-on-surface focus:outline-none" id="pet-name" name="pet-name" placeholder="예: 초코, 나비" type="text"/>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="block text-label-md font-label-md text-on-surface-variant" for="pet-type">종류</label>
+                                    <input class="w-full text-body-lg font-body-lg text-on-surface focus:outline-none" id="pet-type" name="pet-type" placeholder="예: 골든 리트리버, 고양이, 사람" type="text"/>
+                                </div>
+                            </div>
+                            <div class="space-y-4">
+                                <label class="block text-label-md font-label-md text-on-surface-variant">성격 특성</label>
+                                <div class="flex flex-wrap gap-3">
+                                    <label class="cursor-pointer"><input class="peer sr-only" name="personality" type="checkbox" value="playful"/><span class="px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface/50 text-body-md font-body-md text-on-surface-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary transition-all">#장난꾸러기</span></label>
+                                    <label class="cursor-pointer"><input class="peer sr-only" name="personality" type="checkbox" value="gentle"/><span class="px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface/50 text-body-md font-body-md text-on-surface-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary transition-all">#온순한 아이</span></label>
+                                    <label class="cursor-pointer"><input class="peer sr-only" name="personality" type="checkbox" value="protector"/><span class="px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface/50 text-body-md font-body-md text-on-surface-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary transition-all">#수호천사</span></label>
+                                    <label class="cursor-pointer"><input class="peer sr-only" name="personality" type="checkbox" value="cuddly"/><span class="px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface/50 text-body-md font-body-md text-on-surface-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary transition-all">#애교쟁이</span></label>
+                                    <label class="cursor-pointer"><input class="peer sr-only" name="personality" type="checkbox" value="curious"/><span class="px-5 py-2.5 rounded-full border border-outline-variant/30 bg-surface/50 text-body-md font-body-md text-on-surface-variant peer-checked:bg-secondary-container peer-checked:text-on-secondary-container peer-checked:border-secondary transition-all">#호기심 대장</span></label>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Step 2: Media Upload -->
+                        <section class="space-y-6">
+                            <div class="flex items-center gap-4 mb-2">
+                                <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary font-label-md text-label-md border border-white">2</div>
+                                <h3 class="text-headline-md font-headline-md text-on-surface">소중한 순간들</h3>
+                            </div>
+                            <p class="text-body-md font-body-md text-on-surface-variant mb-6 ml-14">우리 아이의 사진이나 영상을 올려주세요.</p>
+                            <div class="w-full border-2 border-dashed border-outline-variant/50 rounded-2xl bg-surface-bright/30 p-12 flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-bright/50 hover:border-secondary transition-all group">
+                                <div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-6 border border-white group-hover:scale-105 transition-transform duration-300">
+                                    <span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 0;">cloud_upload</span>
+                                </div>
+                                <h3 class="text-body-lg font-body-lg text-on-surface mb-2">여기에 사진/영상을 끌어다 놓으세요</h3>
+                                <p class="text-body-md font-body-md text-on-surface-variant/70">또는 클릭하여 파일 선택 (JPG, PNG, MP4)</p>
+                            </div>
+                        </section>
+
+                        <!-- Step 3: Message -->
+                        <section class="space-y-6 relative">
+                            <div class="absolute -inset-1 rounded-3xl bg-gradient-to-r from-secondary/20 via-transparent to-secondary/20 blur-sm opacity-50"></div>
+                            <div class="relative bg-surface-container-lowest rounded-2xl p-8 border border-white/80 shadow-sm">
+                                <div class="flex items-center gap-4 mb-6">
+                                    <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary font-label-md text-label-md border border-white">3</div>
+                                    <h3 class="text-headline-md font-headline-md text-on-surface">무지개다리 너머로 보내는 편지</h3>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="sr-only" for="message">아이에게 전하는 말</label>
+                                    <textarea class="w-full text-body-lg font-body-lg text-on-surface focus:outline-none resize-none" id="message" name="message" placeholder="지금 아이에게 하고 싶은 말을 자유롭게 적어주세요. AI가 당신의 마음을 담아 추모 공간을 완성합니다..." rows="6"></textarea>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- Submit Area -->
+                        <div class="pt-8 flex justify-center border-t border-outline-variant/20">
+                            <button class="px-10 py-4 rounded-full bg-gradient-to-r from-primary-container to-[#f0f3ff] text-on-primary-fixed-variant font-label-md text-label-md border border-white shadow-[0_8px_16px_-4px_rgba(44,62,80,0.1)] hover:shadow-[0_12px_24px_-4px_rgba(112,93,0,0.15)] hover:bg-gradient-to-r hover:from-secondary-container hover:to-secondary-fixed transition-all duration-500 ease-out flex items-center gap-3 group" type="submit">
+                                <span class="text-lg">기억 복원 시작하기</span>
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform" style="font-variation-settings: 'FILL' 0;">auto_awesome</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 반려동물 갤러리 섹션 -->
+        <section id="gallery" class="py-32 bg-gradient-to-b from-background to-surface-container-low relative z-10">
+            <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-primary-container text-primary text-label-md font-label-md mb-4">🐾 추모 갤러리</span>
+                    <h2 class="text-headline-md font-headline-md text-on-surface mb-4">무지개다리를 건넌 소중한 아이들</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant max-w-xl mx-auto">반려동물부터 사랑하는 가족까지, RE:MEMBER에서 영원히 기억됩니다.</p>
+                </div>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+                    <div class="group relative overflow-hidden rounded-2xl shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] hover:shadow-[0_16px_48px_-12px_rgba(44,62,80,0.2)] transition-all duration-500 hover:-translate-y-1">
+                        <img src="img/gallery_dog_golden.png" alt="골든리트리버 초코" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-bold text-sm">초코 🐕</p>
+                            <p class="text-xs opacity-80">골든 리트리버 · 14살</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] hover:shadow-[0_16px_48px_-12px_rgba(44,62,80,0.2)] transition-all duration-500 hover:-translate-y-1">
+                        <img src="img/gallery_cat_tabby.png" alt="고양이 나비" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-bold text-sm">나비 🐈</p>
+                            <p class="text-xs opacity-80">코리안 숏헤어 · 12살</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] hover:shadow-[0_16px_48px_-12px_rgba(44,62,80,0.2)] transition-all duration-500 hover:-translate-y-1">
+                        <img src="img/gallery_dog_maltese.png" alt="말티즈 구름이" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-bold text-sm">구름이 🐶</p>
+                            <p class="text-xs opacity-80">말티즈 · 10살</p>
+                        </div>
+                    </div>
+                    <div class="group relative overflow-hidden rounded-2xl shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] hover:shadow-[0_16px_48px_-12px_rgba(44,62,80,0.2)] transition-all duration-500 hover:-translate-y-1">
+                        <img src="img/gallery_cat_russian.png" alt="러시안블루 달이" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-500"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                        <div class="absolute bottom-0 left-0 right-0 p-4 text-white transform translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                            <p class="font-bold text-sm">달이 🐱</p>
+                            <p class="text-xs opacity-80">러시안블루 · 8살</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-center text-body-md font-body-md text-on-surface-variant mt-8 opacity-70">* 반려동물뿐만 아니라 사랑하는 분들의 추모 공간도 만들 수 있습니다.</p>
+            </div>
+        </section>
+
+        <!-- 서비스 특징 섹션 -->
+        <section class="py-32 bg-background relative z-10">
+            <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <h2 class="text-headline-md font-headline-md text-on-surface mb-4">RE:MEMBER만의 특별함</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant max-w-xl mx-auto">첨단 AI 기술과 깊은 감성이 만나 만든, 세상에 하나뿐인 추모 서비스입니다.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                    <div class="bg-gradient-to-br from-primary-container/60 to-surface-container-low rounded-2xl p-8 border border-white/80 flex gap-6 items-start hover:shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] transition-shadow duration-300">
+                        <div class="w-14 h-14 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">psychology</span></div>
+                        <div>
+                            <h3 class="text-headline-md font-headline-md text-on-surface mb-2" style="font-size:18px">AI 기반 감성 대화</h3>
+                            <p class="text-body-md font-body-md text-on-surface-variant">우리 아이의 사진과 성격을 분석하여 실제처럼 따뜻한 대화를 나눌 수 있어요. 언제나 곁에 있는 것처럼요.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-tertiary-container/60 to-surface-container-low rounded-2xl p-8 border border-white/80 flex gap-6 items-start hover:shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] transition-shadow duration-300">
+                        <div class="w-14 h-14 rounded-full bg-tertiary-container flex-shrink-0 flex items-center justify-center text-tertiary"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">photo_library</span></div>
+                        <div>
+                            <h3 class="text-headline-md font-headline-md text-on-surface mb-2" style="font-size:18px">영구 추모 앨범</h3>
+                            <p class="text-body-md font-body-md text-on-surface-variant">소중한 사진과 영상을 안전하게 보관합니다. 언제 어디서나 접속해 함께했던 날들을 다시 만날 수 있어요.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-secondary-container/40 to-surface-container-low rounded-2xl p-8 border border-white/80 flex gap-6 items-start hover:shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] transition-shadow duration-300">
+                        <div class="w-14 h-14 rounded-full bg-secondary-container flex-shrink-0 flex items-center justify-center text-on-secondary-container"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">lock</span></div>
+                        <div>
+                            <h3 class="text-headline-md font-headline-md text-on-surface mb-2" style="font-size:18px">완벽한 프라이버시 보호</h3>
+                            <p class="text-body-md font-body-md text-on-surface-variant">소중한 기억은 오직 나만 볼 수 있어요. 엄격한 보안으로 모든 데이터를 안전하게 지킵니다.</p>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-primary-container/40 to-surface-container-low rounded-2xl p-8 border border-white/80 flex gap-6 items-start hover:shadow-[0_8px_32px_-8px_rgba(44,62,80,0.1)] transition-shadow duration-300">
+                        <div class="w-14 h-14 rounded-full bg-primary-container flex-shrink-0 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[28px]" style="font-variation-settings:'FILL' 1;">support_agent</span></div>
+                        <div>
+                            <h3 class="text-headline-md font-headline-md text-on-surface mb-2" style="font-size:18px">24시간 함께하는 공간</h3>
+                            <p class="text-body-md font-body-md text-on-surface-variant">새벽에도, 그리움이 밀려오는 순간에도. 마이룸에서 우리 아이와 언제든지 대화를 나눌 수 있습니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 이용후기 섹션 -->
+        <section id="reviews" class="py-32 bg-surface-container-low relative z-10">
+            <div class="max-w-container-max-width mx-auto px-margin-mobile md:px-margin-desktop">
+                <div class="text-center mb-16">
+                    <span class="inline-block px-4 py-1.5 rounded-full bg-secondary-container text-on-secondary-container text-label-md font-label-md mb-4">💛 이용후기</span>
+                    <h2 class="text-headline-md font-headline-md text-on-surface mb-4">함께한 분들의 이야기</h2>
+                    <p class="text-body-md font-body-md text-on-surface-variant max-w-xl mx-auto">RE:MEMBER로 다시 만난 소중한 순간들을 들려주세요.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                    <div class="bg-white/60 backdrop-blur-xl rounded-2xl p-8 border border-white shadow-[0_8px_32px_-8px_rgba(44,62,80,0.06)] flex flex-col gap-4">
+                        <div class="flex gap-1 text-secondary">★★★★★</div>
+                        <p class="text-body-md font-body-md text-on-surface leading-relaxed">"초코가 떠난 후 너무 힘들었는데, 마이룸에서 초코의 목소리로 '엄마, 잘 지내고 있어. 걱정 마'라는 말을 들었을 때 정말 많이 울었어요. 고마워요, RE:MEMBER."</p>
+                        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/20">
+                            <div class="w-10 h-10 rounded-full bg-primary-container flex items-center justify-center text-primary font-bold">김</div>
+                            <div>
+                                <p class="text-label-md font-label-md text-on-surface">김지은 님</p>
+                                <p class="text-body-md font-body-md text-on-surface-variant text-xs">초코 (골든리트리버) 보호자</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-xl rounded-2xl p-8 border border-white shadow-[0_8px_32px_-8px_rgba(44,62,80,0.06)] flex flex-col gap-4">
+                        <div class="flex gap-1 text-secondary">★★★★★</div>
+                        <p class="text-body-md font-body-md text-on-surface leading-relaxed">"처음엔 반려동물만 가능한 줄 알았는데, 돌아가신 할머니를 위해서도 만들 수 있었어요. 할머니가 살아계실 때처럼 따뜻하게 말씀해 주시는 것 같아서 눈물이 멈추지 않았어요."</p>
+                        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/20">
+                            <div class="w-10 h-10 rounded-full bg-tertiary-container flex items-center justify-center text-tertiary font-bold">박</div>
+                            <div>
+                                <p class="text-label-md font-label-md text-on-surface">박민준 님</p>
+                                <p class="text-body-md font-body-md text-on-surface-variant text-xs">할머니 추모 공간 이용</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white/60 backdrop-blur-xl rounded-2xl p-8 border border-white shadow-[0_8px_32px_-8px_rgba(44,62,80,0.06)] flex flex-col gap-4">
+                        <div class="flex gap-1 text-secondary">★★★★★</div>
+                        <p class="text-body-md font-body-md text-on-surface leading-relaxed">"나비 사진을 올리고 메시지를 적는 과정이 슬프면서도 치유가 됐어요. 이제 생일마다 나비 마이룸에서 케이크를 같이 먹는다고 상상해요. 정말 소중한 서비스예요."</p>
+                        <div class="flex items-center gap-3 mt-auto pt-4 border-t border-outline-variant/20">
+                            <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container font-bold">이</div>
+                            <div>
+                                <p class="text-label-md font-label-md text-on-surface">이수아 님</p>
+                                <p class="text-body-md font-body-md text-on-surface-variant text-xs">나비 (코리안 숏헤어) 보호자</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low border-t border-outline-variant/30 mt-auto">
+        <div class="text-headline-md font-headline-md font-bold text-primary">RE:MEMBER</div>
+        <div class="flex flex-wrap justify-center gap-6">
+            <a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">개인정보처리방침</a>
+            <a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">이용약관</a>
+            <a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">고객 지원</a>
+            <a class="text-label-md font-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300" href="#">추모 가이드</a>
+        </div>
+        <div class="text-body-md font-body-md text-on-surface-variant text-center md:text-right">© 2024 RE:MEMBER. 영원한 기억을 위한 따뜻한 공간.</div>
+    </footer>
+
+    <script>
+    // 모바일 메뉴 토글
+    function toggleMobileMenu() {
+        const dropdown = document.getElementById('mobile-dropdown');
+        const icon = document.getElementById('mobile-menu-icon');
+        if (dropdown.classList.contains('hidden')) {
+            dropdown.classList.remove('hidden');
+            icon.textContent = 'close';
+        } else {
+            dropdown.classList.add('hidden');
+            icon.textContent = 'menu';
+        }
+    }
+
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+
+    // GNB 활성화 상태 표시 (스크롤 시 활성화)
+    window.addEventListener('scroll', function() {
+        const sections = ['form-canvas', 'reviews'];
+        const navs = {
+            'form-canvas': document.getElementById('nav-ai-memorial'),
+            'reviews': document.querySelector('nav a[href="#reviews"]')
+        };
+        
+        let activeSection = null;
+        sections.forEach(id => {
+            const el = document.getElementById(id);
+            if (el) {
+                const rect = el.getBoundingClientRect();
+                if (rect.top <= 120 && rect.bottom >= 120) {
+                    activeSection = id;
+                }
+            }
+        });
+
+        Object.keys(navs).forEach(key => {
+            const nav = navs[key];
+            if (!nav) return;
+            if (key === activeSection) {
+                nav.classList.add('text-secondary', 'font-bold');
+                nav.classList.remove('text-on-surface-variant');
+            } else {
+                nav.classList.remove('text-secondary', 'font-bold');
+                nav.classList.add('text-on-surface-variant');
+            }
+        });
+    });
+
+    // Ensure anchor scroll works on page load
+    (function() {
+        function scrollToHash() {
+            var hash = window.location.hash;
+            if (hash) {
+                var target = document.querySelector(hash);
+                if (target) {
+                    setTimeout(function() {
+                        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                    }, 300);
+                }
+            }
+        }
+        window.addEventListener('load', scrollToHash);
+        window.addEventListener('hashchange', scrollToHash);
+    })();
+    </script>
+
+</body>
+</html>

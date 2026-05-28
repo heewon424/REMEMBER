@@ -1,0 +1,334 @@
+<!-- RE:MEMBER - Partnership -->
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>제휴 문의 - RE:MEMBER</title>
+    <meta name="description" content="RE:MEMBER 비즈니스 파트너십 - 반려동물 장례식장을 위한 프리미엄 메모리얼 서비스 제휴" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#fef9c3",
+                        "on-primary-container": "#676d7a",
+                        "on-primary-fixed": "#161c26",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "background": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary": "#595e6b",
+                        "on-tertiary-container": "#756c56",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#665e49",
+                        "on-primary-fixed-variant": "#414753",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dde2f1",
+                        "outline-variant": "#c6c6cc",
+                        "secondary": "#a16207",
+                        "outline": "#76777c",
+                        "on-secondary-container": "#713f12",
+                        "primary-fixed-dim": "#c1c6d5",
+                        "tertiary-fixed": "#eee1c7",
+                        "on-secondary-fixed": "#221b00",
+                        "inverse-primary": "#c1c6d5",
+                        "on-surface-variant": "#45474b",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#ebf0ff",
+                        "tertiary-fixed-dim": "#d1c5ac",
+                        "on-tertiary-fixed-variant": "#4e4633",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#211b0b",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#fef3c7",
+                        "on-secondary-fixed-variant": "#a16207",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#fde047",
+                        "surface-tint": "#595e6b",
+                        "tertiary-container": "#fcefd4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "margin-desktop": "64px",
+                        "margin-mobile": "20px",
+                        "gutter": "24px",
+                        "container-max-width": "1200px",
+                        "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "label-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "30px", "fontWeight": "400" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["40px", { "lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(235, 240, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 32px 64px -12px rgba(44, 62, 80, 0.04);
+        }
+        input[type="text"]:not(#chat-input), input[type="email"]:not(#chat-input), input[type="password"]:not(#chat-input), textarea {
+            border-radius: 16px !important;
+            border: 1px solid rgba(198, 198, 204, 0.4) !important;
+            background-color: rgba(255, 255, 255, 0.5) !important;
+            padding: 14px 18px !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        input[type="text"]:not(#chat-input):focus, input[type="email"]:not(#chat-input):focus, input[type="password"]:not(#chat-input):focus, textarea:focus {
+            border-color: #a16207 !important;
+            background-color: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 0 0 4px rgba(161, 98, 7, 0.12), 0 8px 16px rgba(161, 98, 7, 0.06) !important;
+            transform: translateY(-1px) !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-background min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-primary">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/40 backdrop-blur-xl border-b border-white/20 shadow-[0_32px_64px_-12px_rgba(44,62,80,0.04)]">
+        <div
+            class="max-w-container-max-width mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full">
+            <a href="index.html"
+                class="text-headline-md font-headline-md font-bold tracking-tight text-primary no-underline">RE:MEMBER</a>
+            <div class="hidden md:flex gap-8 items-center">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md"
+                    href="index.html#form-canvas">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md"
+                    href="index.html#reviews">이용후기</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 font-label-md text-label-md"
+                    href="my-room.html">마이룸</a>
+                <a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-label-md text-label-md active"
+                    href="partnership.html">제휴 문의</a>
+            </div>
+            <a href="signup.html"
+                class="hidden md:inline-block px-6 py-2 bg-gradient-to-r from-primary-container to-surface-bright text-primary font-label-md text-label-md rounded-full hover:bg-white/10 transition-all duration-300 ease-out border border-white/50 shadow-sm">
+                시작하기
+            </a>
+            <!-- 모바일 햄버거 메뉴 버튼 -->
+            <button id="mobile-menu-btn" class="md:hidden text-primary focus:outline-none p-1">
+                <span class="material-symbols-outlined text-[28px]" id="mobile-menu-icon">menu</span>
+            </button>
+        </div>
+        <!-- 모바일 메뉴 드롭다운 -->
+        <div id="mobile-dropdown"
+            class="hidden md:hidden border-t border-outline-variant/20 bg-surface/95 backdrop-blur-xl absolute top-full left-0 w-full shadow-lg">
+            <div class="flex flex-col p-6 space-y-4">
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2"
+                    href="index.html#form-canvas" onclick="toggleMobileMenu()">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2"
+                    href="index.html#reviews" onclick="toggleMobileMenu()">이용후기</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2"
+                    href="my-room.html" onclick="toggleMobileMenu()">마이룸</a>
+                <a class="text-secondary font-bold text-body-lg py-2" href="partnership.html"
+                    onclick="toggleMobileMenu()">제휴 문의</a>
+                <div class="border-t border-outline-variant/20 pt-4">
+                    <a href="signup.html"
+                        class="w-full bg-primary text-on-primary text-center py-3 rounded-full font-semibold block"
+                        onclick="toggleMobileMenu()">시작하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content -->
+    <main
+        class="flex-grow pt-32 pb-24 px-margin-mobile md:px-margin-desktop max-w-container-max-width mx-auto w-full space-y-[120px]">
+
+        <!-- Hero Section -->
+        <section class="text-center space-y-8 mt-12">
+            <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-4">
+                <span class="material-symbols-outlined text-secondary"
+                    style="font-variation-settings: 'FILL' 1;">handshake</span>
+                <span class="font-label-md text-label-md text-secondary">Business Partnership</span>
+            </div>
+            <h1
+                class="font-headline-lg-mobile text-headline-lg-mobile md:font-headline-lg md:text-headline-lg text-on-surface max-w-3xl mx-auto leading-tight">
+                반려동물 장례식장을 위한<br />
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">프리미엄 메모리얼 서비스
+                    제휴</span>
+            </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                RE:MEMBER와 함께 유가족에게 더 깊은 위로를 전하고, 귀사의 서비스 가치를 한 단계 높여보세요.
+                따뜻한 디지털 추모 공간이 새로운 차원의 고객 경험을 제공합니다.
+            </p>
+        </section>
+
+        <!-- Benefits Infographic (2-column Grid) -->
+        <section class="space-y-12">
+            <div class="text-center">
+                <h2 class="font-headline-md text-headline-md text-on-surface mb-4">제휴 혜택</h2>
+                <div class="w-16 h-1 bg-secondary/30 mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                <!-- Benefit 1 -->
+                <div
+                    class="glass-panel p-10 rounded-2xl flex flex-col items-start gap-6 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-full bg-primary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-primary text-3xl"
+                            style="font-variation-settings: 'FILL' 1;">favorite</span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-3">유가족을 위한 깊은 위로</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            단순한 장례 절차를 넘어, 영원히 기억될 수 있는 디지털 추모 공간을 제공합니다.
+                            AI가 생성하는 따뜻한 메시지와 사진첩은 슬픔에 잠긴 유가족에게 큰 위안이 됩니다.
+                        </p>
+                    </div>
+                </div>
+                <!-- Benefit 2 -->
+                <div
+                    class="glass-panel p-10 rounded-2xl flex flex-col items-start gap-6 hover:-translate-y-1 transition-transform duration-300">
+                    <div class="w-14 h-14 rounded-full bg-tertiary-container flex items-center justify-center">
+                        <span class="material-symbols-outlined text-tertiary text-3xl"
+                            style="font-variation-settings: 'FILL' 1;">verified</span>
+                    </div>
+                    <div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface mb-3">서비스 차별화 및 가치 상승</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant">
+                            프리미엄 디지털 메모리얼 서비스를 도입하여 타 업체와 차별화된 브랜드 이미지를 구축하세요.
+                            현대적이고 감성적인 접근으로 고객 만족도를 극대화할 수 있습니다.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Form & Proposal -->
+        <section class="max-w-4xl mx-auto glass-panel p-8 md:p-12 rounded-3xl">
+            <div class="flex flex-col md:flex-row gap-12">
+                <!-- Left: Info -->
+                <div class="md:w-1/3 space-y-6">
+                    <h2 class="font-headline-md text-headline-md text-on-surface">제휴 문의</h2>
+                    <p class="font-body-md text-body-md text-on-surface-variant">
+                        제휴와 관련된 궁금한 점이나 제안을 남겨주시면, 담당자가 확인 후 빠르게 연락드리겠습니다.
+                    </p>
+                    <div class="pt-6 border-t border-outline-variant/30">
+                        <button
+                            class="w-full py-4 px-6 bg-surface-container-lowest text-primary font-label-md text-label-md rounded-xl hover:bg-primary-container transition-all duration-300 border border-outline-variant/50 flex items-center justify-center gap-2 shadow-sm group">
+                            <span
+                                class="material-symbols-outlined group-hover:text-secondary transition-colors">download</span>
+                            제안서 다운로드
+                        </button>
+                    </div>
+                </div>
+                <!-- Right: Form -->
+                <div class="md:w-2/3">
+                    <form class="space-y-6">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant"
+                                    for="company">업체명</label>
+                                <input
+                                    class="w-full text-on-surface focus:outline-none font-body-md text-body-md"
+                                    id="company" placeholder="업체명을 입력해주세요" type="text" />
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label-md text-label-md text-on-surface-variant"
+                                    for="contact">연락처</label>
+                                <input
+                                    class="w-full text-on-surface focus:outline-none font-body-md text-body-md"
+                                    id="contact" placeholder="이메일 또는 전화번호" type="text" />
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="font-label-md text-label-md text-on-surface-variant" for="message">문의
+                                내용</label>
+                            <textarea
+                                class="w-full text-on-surface focus:outline-none font-body-md text-body-md resize-none"
+                                id="message" placeholder="문의하실 내용을 자유롭게 작성해주세요" rows="4"></textarea>
+                        </div>
+                        <button
+                            class="w-full sm:w-auto mt-4 px-8 py-3 bg-gradient-to-r from-primary-container to-surface-bright text-primary font-label-md text-label-md rounded-full hover:shadow-[0_0_15px_rgba(252,212,0,0.3)] transition-all duration-300 border border-white/50"
+                            type="button">
+                            문의하기
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer
+        class="w-full py-20 px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row justify-between items-center gap-gutter bg-surface-container-low border-t border-outline-variant/30">
+        <div class="text-headline-md font-headline-md font-bold text-primary mb-6 md:mb-0">RE:MEMBER</div>
+        <p
+            class="font-body-md text-body-md text-on-surface-variant order-3 md:order-2 text-center md:text-left mt-6 md:mt-0">
+            &copy; 2024 RE:MEMBER. 영원한 기억을 위한 따뜻한 공간.
+        </p>
+        <div class="flex flex-wrap justify-center gap-6 order-2 md:order-3">
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300"
+                href="#">개인정보처리방침</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300"
+                href="#">이용약관</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300"
+                href="#">고객 지원</a>
+            <a class="font-label-md text-label-md text-on-surface-variant hover:text-secondary transition-colors duration-300"
+                href="#">추모 가이드</a>
+        </div>
+    </footer>
+    <script>
+        // 모바일 메뉴 토글
+        function toggleMobileMenu() {
+            const dropdown = document.getElementById('mobile-dropdown');
+            const icon = document.getElementById('mobile-menu-icon');
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+                icon.textContent = 'close';
+            } else {
+                dropdown.classList.add('hidden');
+                icon.textContent = 'menu';
+            }
+        }
+        document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+    </script>
+</body>
+
+</html>

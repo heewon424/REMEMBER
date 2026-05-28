@@ -1,0 +1,328 @@
+<!-- RE:MEMBER - 로그인 -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>로그인 - RE:MEMBER</title>
+    <meta name="description" content="RE:MEMBER에 로그인하고 소중한 반려동물과의 대화를 이어가세요."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-variant": "#e1e3e4",
+                        "secondary-container": "#fef9c3",
+                        "on-primary-container": "#676d7a",
+                        "on-primary-fixed": "#161c26",
+                        "surface-bright": "#f8f9fa",
+                        "surface": "#f8f9fa",
+                        "background": "#f8f9fa",
+                        "on-surface": "#191c1d",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "primary": "#595e6b",
+                        "on-tertiary-container": "#756c56",
+                        "surface-container-lowest": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#665e49",
+                        "on-primary-fixed-variant": "#414753",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#dde2f1",
+                        "outline-variant": "#c6c6cc",
+                        "secondary": "#a16207",
+                        "outline": "#76777c",
+                        "on-secondary-container": "#713f12",
+                        "primary-fixed-dim": "#c1c6d5",
+                        "tertiary-fixed": "#eee1c7",
+                        "on-secondary-fixed": "#221b00",
+                        "inverse-primary": "#c1c6d5",
+                        "on-surface-variant": "#45474b",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "surface-container-highest": "#e1e3e4",
+                        "inverse-surface": "#2e3132",
+                        "primary-container": "#ebf0ff",
+                        "tertiary-fixed-dim": "#d1c5ac",
+                        "on-tertiary-fixed-variant": "#4e4633",
+                        "surface-container-high": "#e7e8e9",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#edeeef",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary-fixed": "#211b0b",
+                        "error": "#ba1a1a",
+                        "secondary-fixed": "#fef3c7",
+                        "on-secondary-fixed-variant": "#a16207",
+                        "surface-dim": "#d9dadb",
+                        "secondary-fixed-dim": "#fde047",
+                        "surface-tint": "#595e6b",
+                        "tertiary-container": "#fcefd4"
+                    },
+                    "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" },
+                    "spacing": {
+                        "margin-desktop": "64px", "margin-mobile": "20px",
+                        "gutter": "24px", "container-max-width": "1200px", "unit": "8px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"], "label-md": ["Inter"],
+                        "headline-md": ["Plus Jakarta Sans"], "body-md": ["Inter"],
+                        "headline-lg": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                        "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #ebf0ff 50%, #fcefd4 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255,255,255,0.55);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: 0 32px 64px -12px rgba(44,62,80,0.08);
+        }
+        .glass-nav {
+            background: rgba(248,249,250,0.5);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255,255,255,0.3);
+        }
+        .input-field {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.5) !important;
+            border: 1px solid rgba(198, 198, 204, 0.4) !important;
+            border-radius: 16px !important;
+            padding: 14px 16px !important;
+            font-size: 16px !important;
+            color: #191c1d !important;
+            outline: none !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+        .input-field:focus {
+            border-color: #a16207 !important;
+            background: rgba(255, 255, 255, 0.9) !important;
+            box-shadow: 0 0 0 4px rgba(161, 98, 7, 0.12), 0 8px 16px rgba(161, 98, 7, 0.06) !important;
+            transform: translateY(-1px) !important;
+        }
+        .input-field.error {
+            border-color: #ba1a1a;
+            box-shadow: 0 0 0 4px rgba(186, 26, 26, 0.12);
+        }
+        .input-wrapper { position: relative; }
+        .input-icon {
+            position: absolute;
+            left: 14px; top: 50%;
+            transform: translateY(-50%);
+            color: #76777c;
+            font-size: 20px;
+            pointer-events: none;
+        }
+        .input-field.with-icon { padding-left: 44px !important; }
+        .toggle-pw {
+            position: absolute;
+            right: 14px; top: 50%;
+            transform: translateY(-50%);
+            background: none; border: none;
+            cursor: pointer; color: #76777c;
+            transition: color 0.2s;
+        }
+        .toggle-pw:hover { color: #595e6b; }
+        .error-msg {
+            font-size: 12px;
+            color: #ba1a1a;
+            margin-top: 4px;
+            display: none;
+        }
+        .error-msg.show { display: block; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.5s ease-out forwards; }
+    </style>
+</head>
+<body class="text-on-surface font-body-md antialiased">
+
+    <!-- GNB -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 w-full z-50">
+        <div class="max-w-container-max-width mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full">
+            <a href="index.html" class="text-headline-md font-headline-md font-bold tracking-tight text-primary no-underline">RE:MEMBER</a>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="index.html#form-canvas">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="index.html#reviews">이용후기</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="my-room.html">마이룸</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="partnership.html">제휴 문의</a>
+            </div>
+            <a href="index.html" class="text-label-md font-label-md text-on-surface-variant hover:text-primary transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+                홈으로
+            </a>
+        </div>
+    </nav>
+
+    <!-- 메인 컨텐츠 -->
+    <main class="min-h-screen flex items-center justify-center pt-24 pb-12 px-margin-mobile">
+        <div class="w-full max-w-md animate-in">
+
+            <!-- 상단 헤더 -->
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-container mb-4 shadow-md">
+                    <span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings:'FILL' 1;">login</span>
+                </div>
+                <h1 class="text-headline-lg-mobile font-headline-lg-mobile text-on-surface mb-2">로그인</h1>
+                <p class="text-body-md font-body-md text-on-surface-variant">소중한 우리 아이와의 약속, 로그인을 통해 이어가세요.</p>
+            </div>
+
+            <!-- 로그인 카드 -->
+            <div class="glass-card rounded-[28px] p-8">
+                <form id="login-form" novalidate>
+
+                    <!-- 이메일 -->
+                    <div class="mb-5">
+                        <label class="block text-label-md font-label-md text-on-surface-variant mb-2" for="email">이메일</label>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined input-icon">mail</span>
+                            <input class="input-field with-icon" id="email" name="email" type="email" placeholder="example@email.com" autocomplete="email"/>
+                        </div>
+                        <p class="error-msg" id="email-error">올바른 이메일 주소를 입력해 주세요.</p>
+                    </div>
+
+                    <!-- 비밀번호 -->
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="block text-label-md font-label-md text-on-surface-variant" for="password">비밀번호</label>
+                            <a href="#" class="text-xs text-secondary hover:underline">비밀번호 찾기</a>
+                        </div>
+                        <div class="input-wrapper">
+                            <span class="material-symbols-outlined input-icon">lock</span>
+                            <input class="input-field with-icon" id="password" name="password" type="password" placeholder="비밀번호를 입력해 주세요" autocomplete="current-password"/>
+                            <button type="button" class="toggle-pw" onclick="togglePassword('password', 'pw-icon')" tabindex="-1">
+                                <span class="material-symbols-outlined text-[20px]" id="pw-icon">visibility</span>
+                            </button>
+                        </div>
+                        <p class="error-msg" id="password-error">비밀번호를 입력해 주세요.</p>
+                    </div>
+
+                    <!-- 로그인 상태 유지 -->
+                    <div class="mb-6 flex items-center justify-between">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="remember-me" class="w-4 h-4 accent-secondary rounded cursor-pointer"/>
+                            <span class="text-body-md font-body-md text-on-surface-variant text-sm">로그인 상태 유지</span>
+                        </label>
+                    </div>
+
+                    <!-- 로그인 버튼 -->
+                    <button type="submit" id="submit-btn"
+                        class="w-full py-4 rounded-full bg-primary text-on-primary font-label-md text-label-md hover:bg-primary/90 active:scale-[0.98] transition-all duration-200 flex items-center justify-center gap-2 shadow-[0_4px_16px_-4px_rgba(89,94,107,0.4)]">
+                        <span id="btn-text">로그인하기</span>
+                        <span class="material-symbols-outlined text-[18px]" id="btn-icon">arrow_forward</span>
+                    </button>
+
+                </form>
+
+                <!-- 구분선 -->
+                <div class="flex items-center gap-3 my-6">
+                    <div class="flex-1 h-px bg-outline-variant/30"></div>
+                    <span class="text-body-md font-body-md text-on-surface-variant text-xs">또는</span>
+                    <div class="flex-1 h-px bg-outline-variant/30"></div>
+                </div>
+
+                <!-- 회원가입 링크 -->
+                <p class="text-center text-body-md font-body-md text-on-surface-variant">
+                    아직 계정이 없으신가요?
+                    <a href="signup.html" class="text-secondary font-semibold hover:underline transition-all">회원가입</a>
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+    // 비밀번호 보기/숨기기
+    function togglePassword(inputId, iconId) {
+        const input = document.getElementById(inputId);
+        const icon = document.getElementById(iconId);
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.textContent = 'visibility_off';
+        } else {
+            input.type = 'password';
+            icon.textContent = 'visibility';
+        }
+    }
+
+    // 폼 유효성 검사 & 제출
+    document.getElementById('login-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let valid = true;
+
+        const email = document.getElementById('email');
+        const password = document.getElementById('password');
+
+        // 이메일
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email.value)) {
+            email.classList.add('error');
+            document.getElementById('email-error').classList.add('show');
+            valid = false;
+        } else {
+            email.classList.remove('error');
+            document.getElementById('email-error').classList.remove('show');
+        }
+
+        // 비밀번호
+        if (!password.value) {
+            password.classList.add('error');
+            document.getElementById('password-error').classList.add('show');
+            valid = false;
+        } else {
+            password.classList.remove('error');
+            document.getElementById('password-error').classList.remove('show');
+        }
+
+        if (!valid) return;
+
+        // 제출 중 버튼 상태 변경
+        const btn = document.getElementById('submit-btn');
+        const btnText = document.getElementById('btn-text');
+        const btnIcon = document.getElementById('btn-icon');
+        btn.disabled = true;
+        btn.classList.add('opacity-70', 'cursor-not-allowed');
+        btnText.textContent = '로그인 중...';
+        btnIcon.textContent = 'hourglass_empty';
+        btnIcon.classList.add('animate-spin');
+
+        // 로그인 성공 시 마이룸으로 이동 시뮬레이션
+        setTimeout(function() {
+            window.location.href = "my-room.html";
+        }, 1000);
+    });
+
+    // 실시간 유효성 초기화
+    ['email','password'].forEach(function(id) {
+        document.getElementById(id).addEventListener('input', function() {
+            this.classList.remove('error');
+            const errEl = document.getElementById(id + '-error');
+            if (errEl) errEl.classList.remove('show');
+        });
+    });
+    </script>
+</body>
+</html>

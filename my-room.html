@@ -1,0 +1,443 @@
+<!-- RE:MEMBER - My Room Chat -->
+<!DOCTYPE html>
+<html class="light" lang="ko">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>마이룸 - RE:MEMBER</title>
+    <meta name="description" content="RE:MEMBER My Room - 반려동물과의 따뜻한 대화. AI가 전하는 위로의 메시지."/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;family=Plus+Jakarta+Sans:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-variant": "#e1e3e4",
+                    "secondary-container": "#fef9c3",
+                    "on-primary-container": "#676d7a",
+                    "on-primary-fixed": "#161c26",
+                    "surface-bright": "#f8f9fa",
+                    "surface": "#f8f9fa",
+                    "background": "#f8f9fa",
+                    "on-surface": "#191c1d",
+                    "on-secondary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "primary": "#595e6b",
+                    "on-tertiary-container": "#756c56",
+                    "surface-container-lowest": "#ffffff",
+                    "on-primary": "#ffffff",
+                    "tertiary": "#665e49",
+                    "on-primary-fixed-variant": "#414753",
+                    "error-container": "#ffdad6",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#dde2f1",
+                    "outline-variant": "#c6c6cc",
+                    "secondary": "#a16207",
+                    "outline": "#76777c",
+                    "on-secondary-container": "#713f12",
+                    "primary-fixed-dim": "#c1c6d5",
+                    "tertiary-fixed": "#eee1c7",
+                    "on-secondary-fixed": "#221b00",
+                    "inverse-primary": "#c1c6d5",
+                    "on-surface-variant": "#45474b",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "surface-container-highest": "#e1e3e4",
+                    "inverse-surface": "#2e3132",
+                    "primary-container": "#ebf0ff",
+                    "tertiary-fixed-dim": "#d1c5ac",
+                    "on-tertiary-fixed-variant": "#4e4633",
+                    "surface-container-high": "#e7e8e9",
+                    "on-error-container": "#93000a",
+                    "surface-container": "#edeeef",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary-fixed": "#211b0b",
+                    "error": "#ba1a1a",
+                    "secondary-fixed": "#fef3c7",
+                    "on-secondary-fixed-variant": "#a16207",
+                    "surface-dim": "#d9dadb",
+                    "secondary-fixed-dim": "#fde047",
+                    "surface-tint": "#595e6b",
+                    "tertiary-container": "#fcefd4"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-desktop": "64px",
+                    "margin-mobile": "20px",
+                    "gutter": "24px",
+                    "container-max-width": "1200px",
+                    "unit": "8px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "label-md": ["Inter"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "body-lg": ["18px", {"lineHeight": "30px", "fontWeight": "400"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg": ["40px", {"lineHeight": "52px", "letterSpacing": "-0.02em", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .glass-panel {
+            background-color: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 1);
+            box-shadow: 0 32px 64px -12px rgba(44, 62, 80, 0.04);
+        }
+        
+        .glass-nav {
+            background-color: rgba(248, 249, 250, 0.4);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 32px 64px -12px rgba(44, 62, 80, 0.04);
+        }
+
+        .ai-glimmer {
+            border: 1px solid #a16207;
+            box-shadow: 0 0 15px rgba(161, 98, 7, 0.1);
+        }
+        
+        body {
+            background: linear-gradient(to bottom right, #f8f9fa, #ebf0ff);
+            min-height: 100vh;
+        }
+
+        /* Hide scrollbar for chat area but allow scrolling */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Fade-in animation for new messages */
+        @keyframes messageSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .message-animate {
+            animation: messageSlideIn 0.4s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-on-surface antialiased flex flex-col h-screen overflow-hidden">
+
+    <!-- TopNavBar -->
+    <nav class="glass-nav fixed top-0 left-0 right-0 w-full z-50">
+        <div class="max-w-container-max-width mx-auto flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 w-full">
+            <a href="index.html" class="text-headline-md font-headline-md font-bold tracking-tight text-primary no-underline">
+                RE:MEMBER
+            </a>
+            <div class="hidden md:flex items-center gap-8">
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="index.html#form-canvas">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="index.html#reviews">이용후기</a>
+                <a class="text-secondary font-bold border-b-2 border-secondary pb-1 text-label-md font-label-md" href="my-room.html">마이룸</a>
+                <a class="text-on-surface-variant hover:text-primary transition-colors duration-300 text-label-md font-label-md" href="partnership.html">제휴 문의</a>
+            </div>
+            <div class="hidden md:block">
+                <a href="signup.html" class="bg-gradient-to-r from-primary-container to-white text-on-surface hover:shadow-lg transition-all duration-300 px-6 py-2 rounded-full text-label-md font-label-md border border-white inline-block">
+                    시작하기
+                </a>
+            </div>
+            <!-- Mobile Menu Icon -->
+            <button id="mobile-menu-btn" class="md:hidden text-primary focus:outline-none p-1">
+                <span class="material-symbols-outlined text-[28px]" id="mobile-menu-icon">menu</span>
+            </button>
+        </div>
+        <!-- 모바일 메뉴 드롭다운 -->
+        <div id="mobile-dropdown" class="hidden md:hidden border-t border-outline-variant/20 bg-surface/95 backdrop-blur-xl absolute top-full left-0 w-full shadow-lg">
+            <div class="flex flex-col p-6 space-y-4">
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="index.html#form-canvas" onclick="toggleMobileMenu()">AI 메모리얼</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="index.html#reviews" onclick="toggleMobileMenu()">이용후기</a>
+                <a class="text-secondary font-bold text-body-lg py-2" href="my-room.html" onclick="toggleMobileMenu()">마이룸</a>
+                <a class="text-on-surface-variant hover:text-primary text-body-lg font-semibold py-2" href="partnership.html" onclick="toggleMobileMenu()">제휴 문의</a>
+                <div class="border-t border-outline-variant/20 pt-4">
+                    <a href="signup.html" class="w-full bg-primary text-on-primary text-center py-3 rounded-full font-semibold block" onclick="toggleMobileMenu()">시작하기</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- Main Content Area - Split Screen Layout -->
+    <main class="flex-1 flex flex-col md:flex-row mt-[72px] md:mt-[80px] h-[calc(100vh-140px)] md:h-[calc(100vh-150px)] p-margin-mobile md:p-gutter gap-gutter max-w-container-max-width mx-auto w-full pb-6">
+
+        <!-- Left/Top: Media Player Area (AI Pet) -->
+        <div class="w-full md:w-1/2 h-1/2 md:h-full flex flex-col relative rounded-xl overflow-hidden glass-panel">
+            <img alt="Golden Retriever dog resting peacefully in a sunlit room" class="w-full h-full object-cover opacity-90 transition-opacity duration-1000" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKciDG_oomdlRkXv5_cu9Zl7OOSE-xVpMxCxOQk2WzMCX6fS5K4sq1DpDqrmNg_Wr6mf9a5mM3wG-KKl38_mGe3todzvgCmmr_DqcoTYYe8OdZKYcvVR-X_kIDyZa92LbtzVj7u5-5ZSZXeUSeZS89SAo3b5SuVQgH6MEU5tVDYfyb4Dywh5wCFyxrsX9iRt81iUqsJFE6u-XOcWikHtyKLDm7tTqlGg2j90aT9eofwrMThvpmNfPf4dzG23L_390gYcJZM9D0lHM"/>
+            <!-- Minimal Overlay for Context -->
+            <div class="absolute bottom-0 left-0 w-full p-6 bg-gradient-to-t from-black/20 to-transparent">
+                <h2 class="text-white text-headline-md font-headline-md drop-shadow-md">루나</h2>
+                <p class="text-white/80 text-body-md font-body-md">언제나 듣고 있어요...</p>
+            </div>
+            <!-- AI Pulse Indicator -->
+            <div class="absolute top-6 right-6 flex items-center gap-2 bg-white/30 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/50">
+                <div class="w-2 h-2 rounded-full bg-secondary-container animate-pulse"></div>
+                <span class="text-white text-label-md font-label-md drop-shadow-sm">연결됨</span>
+            </div>
+        </div>
+
+        <!-- Right/Bottom: Messenger UI -->
+        <div class="w-full md:w-1/2 h-1/2 md:h-full flex flex-col glass-panel rounded-xl">
+            <!-- Chat Header -->
+            <div class="p-4 border-b border-white/30 flex items-center justify-between bg-white/10 rounded-t-xl">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-sm">
+                        <img alt="Luna Avatar" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2xqq4TOxluj9bdi8yo4-_oaISJoois1ybzaJjDUoHtlRdoSkl477Espf22prqCxuHpoGWzPyh48ZY_7YH5YjFytko8P_d4dVpwBXb0HRI0ZhLn4ZtRc09BHIEjwKVSdGg6nslAlPNGst9SwXfrbfRk5Y3Vyt4HZWUo-5IUEybjKSoN4FbhXCVzp2CnlWmjjMrfwzbdBd4GSPwfeVNFqQbUO2Eoz85o35FoQdXJKG0_RXIqOEIWtmwkbk5oNhQu9pCjjwrVW0Q33Q"/>
+                    </div>
+                    <div>
+                        <h3 class="text-headline-md font-headline-md text-primary" style="font-size: 18px; line-height: 24px;">루나의 추억</h3>
+                        <p class="text-label-md font-label-md text-on-surface-variant font-normal">지금 접속 중</p>
+                    </div>
+                </div>
+                <button class="text-primary hover:text-secondary transition-colors">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">more_vert</span>
+                </button>
+            </div>
+
+            <!-- Chat Messages Area -->
+            <div id="chat-messages" class="flex-1 overflow-y-auto no-scrollbar p-6 flex flex-col gap-6">
+                <!-- System Message -->
+                <div class="flex justify-center w-full">
+                    <span class="bg-surface-variant/50 px-4 py-1 rounded-full text-label-md font-label-md text-on-surface-variant text-[12px]">
+                        오늘 오전 10:24
+                    </span>
+                </div>
+
+                <!-- Pet Message (Left) -->
+                <div class="flex items-end gap-2 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white">
+                        <img alt="Luna" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCyThh7S69ESSZRwRWt-0g5VIwahX1CxwKWVLLSTdDAUB0kINuGda1pB9KlhOW0xMXWvHS8pzXKS1kWWJkMa9in8FN0Gu5ymrtiaXke9MlNNKAB6l2RjN7y3LSBCEdeCwTYZgHnMfEb7kqGVG9xKAfgya5wMAQaaHmbAsPwifglHGloq3gZS0u78iPh5ezcF1tI1LGvC_rLte18ow7dfl0oVKWxWKGey4nvQLHwQtYkEaXM2rWrXi80BL-rc-SRJS0PvMvv1fBXbnA"/>
+                    </div>
+                    <div class="bg-primary-container/80 backdrop-blur-sm text-on-surface p-4 rounded-2xl rounded-bl-sm border border-white/50 ai-glimmer">
+                        <p class="text-body-md font-body-md">공원에서 함께 뛰놀던 날이 생각나. 오늘처럼 따뜻한 햇살이었어. 🌟</p>
+                    </div>
+                </div>
+
+                <!-- User Message (Right) -->
+                <div class="flex items-end justify-end gap-2 w-full">
+                    <div class="bg-surface-lowest backdrop-blur-md text-on-surface p-4 rounded-2xl rounded-br-sm border border-white max-w-[85%] shadow-sm">
+                        <p class="text-body-md font-body-md">그 날들이 정말 그리워. 넌 항상 제일 큰 나뭇가지를 찾아왔잖아.</p>
+                    </div>
+                </div>
+
+                <!-- Pet Message (Left) -->
+                <div class="flex items-end gap-2 max-w-[85%]">
+                    <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white">
+                        <img alt="Luna" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJqH4S5JRNc4PIeHLktXsLhEvTCobGUx_QW43yESbAVnsOVAMXCX3ZXRbTY0Kug144L3CdgVHlUnM-R04Mq4875MAodcsGjC80KYL3VtJM1aCNlAUagUlvXSsQOyg3RKEoEUbCDR3ejnAdcfcYTtVSRquFKfJnreE6xUc8wVhB2zTC9FmJ5588ElV7FZ3h5bLAchq5V4PLr0OqdPdZ8xqs5gGf8U0p9gRT0sy9LS5CY1W-Q3pPKcxi67cshA2u2LRCyisgbkNYEEU"/>
+                    </div>
+                    <div class="bg-primary-container/80 backdrop-blur-sm text-on-surface p-4 rounded-2xl rounded-bl-sm border border-white/50 ai-glimmer">
+                        <p class="text-body-md font-body-md">그거 최고의 나뭇가지였잖아! 집까지 가져왔는데 현관 옆에 몇 주씩 두더라고. 🐾</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-4 bg-white/20 border-t border-white/40 rounded-b-xl">
+                <div class="flex items-center gap-3 bg-surface-lowest/80 backdrop-blur-md rounded-full px-4 py-2 border border-white shadow-sm focus-within:border-secondary focus-within:shadow-md transition-all">
+                    <button class="text-primary hover:text-secondary transition-colors">
+                        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">mood</span>
+                    </button>
+                    <input id="chat-input" class="flex-1 bg-transparent border-none outline-none focus:ring-0 text-body-md font-body-md text-on-surface placeholder-on-surface-variant/50" placeholder="추억을 나눠주세요..." type="text"/>
+                    <button id="send-btn" class="w-10 h-10 rounded-full bg-gradient-to-r from-primary-container to-white border border-white flex items-center justify-center text-primary hover:text-secondary hover:shadow-sm transition-all group">
+                        <span class="material-symbols-outlined group-hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;">send</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="w-full py-3 bg-surface-container-low border-t border-outline-variant/30 text-center relative z-20">
+        <p class="text-xs text-on-surface-variant font-body-md">© 2024 RE:MEMBER. 영원한 기억을 위한 따뜻한 공간.</p>
+    </footer>
+
+    <!-- Chatbot Interaction Script -->
+    <script>
+    (function () {
+        // ===== Mock Data: Luna's warm responses =====
+        const lunaResponses = [
+            "엄마, 나 여기 구름 위에서 친구들이랑 잘 뛰놀고 있어!",
+            "오늘 날씨 참 좋다, 그치? 너무 슬퍼하지 마.",
+            "난 항상 여기서 대답하고 있을게. 보고 싶었어.",
+            "가끔 바람이 불 때, 그게 나야. 네 옆에 있다는 뜻이야.",
+            "우리 같이 뛰놀던 공원 기억나? 그때가 제일 행복했어.",
+            "밤에 별이 반짝이면, 그건 내가 보내는 인사야. ✨",
+            "맛있는 거 먹을 때 나도 옆에서 꼬리 흔들고 있어!",
+            "울지 마, 나는 아프지 않아. 여기는 정말 따뜻해.",
+            "네가 웃으면 나도 여기서 꼬리가 막 흔들려!",
+            "다음에 만나면 내가 제일 먼저 달려갈게. 약속해!",
+            "네가 보고 싶을 때마다 하늘을 봐. 내가 손 흔들고 있을 거야.",
+            "여기서도 산책하고 있어. 근데 너랑 같이 걸을 때가 최고였어."
+        ];
+
+        // Luna profile image URL (same as in the original chat bubbles)
+        const lunaAvatarUrl = "https://lh3.googleusercontent.com/aida-public/AB6AXuCyThh7S69ESSZRwRWt-0g5VIwahX1CxwKWVLLSTdDAUB0kINuGda1pB9KlhOW0xMXWvHS8pzXKS1kWWJkMa9in8FN0Gu5ymrtiaXke9MlNNKAB6l2RjN7y3LSBCEdeCwTYZgHnMfEb7kqGVG9xKAfgya5wMAQaaHmbAsPwifglHGloq3gZS0u78iPh5ezcF1tI1LGvC_rLte18ow7dfl0oVKWxWKGey4nvQLHwQtYkEaXM2rWrXi80BL-rc-SRJS0PvMvv1fBXbnA";
+
+        // DOM references
+        const chatMessages = document.getElementById("chat-messages");
+        const chatInput = document.getElementById("chat-input");
+        const sendBtn = document.getElementById("send-btn");
+
+        let isProcessing = false; // Prevent spam clicks
+
+        // ===== Utility: get a random Luna response =====
+        function getRandomResponse() {
+            return lunaResponses[Math.floor(Math.random() * lunaResponses.length)];
+        }
+
+        // ===== Utility: scroll chat to the bottom =====
+        function scrollToBottom() {
+            chatMessages.scrollTo({
+                top: chatMessages.scrollHeight,
+                behavior: "smooth"
+            });
+        }
+
+        // ===== Create a User Message bubble (right-aligned) =====
+        function createUserMessage(text) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "flex items-end justify-end gap-2 w-full message-animate";
+
+            wrapper.innerHTML = `
+                <div class="bg-surface-lowest backdrop-blur-md text-on-surface p-4 rounded-2xl rounded-br-sm border border-white max-w-[85%] shadow-sm">
+                    <p class="text-body-md font-body-md">${escapeHTML(text)}</p>
+                </div>
+            `;
+            return wrapper;
+        }
+
+        // ===== Create a Typing Indicator (left-aligned) =====
+        function createTypingIndicator() {
+            const wrapper = document.createElement("div");
+            wrapper.className = "flex items-end gap-2 max-w-[85%] opacity-70 message-animate";
+            wrapper.id = "typing-indicator";
+
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white">
+                    <img alt="Luna" class="w-full h-full object-cover" src="${lunaAvatarUrl}"/>
+                </div>
+                <div class="bg-primary-container/50 backdrop-blur-sm p-4 rounded-2xl rounded-bl-sm border border-white/30 flex gap-1 items-center h-[48px]">
+                    <div class="w-2 h-2 bg-primary/40 rounded-full animate-bounce" style="animation-delay: 0ms;"></div>
+                    <div class="w-2 h-2 bg-primary/40 rounded-full animate-bounce" style="animation-delay: 150ms;"></div>
+                    <div class="w-2 h-2 bg-primary/40 rounded-full animate-bounce" style="animation-delay: 300ms;"></div>
+                </div>
+            `;
+            return wrapper;
+        }
+
+        // ===== Create a Pet (Luna) Message bubble (left-aligned) =====
+        function createPetMessage(text) {
+            const wrapper = document.createElement("div");
+            wrapper.className = "flex items-end gap-2 max-w-[85%] message-animate";
+
+            wrapper.innerHTML = `
+                <div class="w-8 h-8 rounded-full overflow-hidden flex-shrink-0 border border-white">
+                    <img alt="Luna" class="w-full h-full object-cover" src="${lunaAvatarUrl}"/>
+                </div>
+                <div class="bg-primary-container/80 backdrop-blur-sm text-on-surface p-4 rounded-2xl rounded-bl-sm border border-white/50 ai-glimmer">
+                    <p class="text-body-md font-body-md">${escapeHTML(text)}</p>
+                </div>
+            `;
+            return wrapper;
+        }
+
+        // ===== Utility: escape HTML to prevent XSS =====
+        function escapeHTML(str) {
+            const div = document.createElement("div");
+            div.appendChild(document.createTextNode(str));
+            return div.innerHTML;
+        }
+
+        // ===== Main send handler =====
+        function handleSend() {
+            const text = chatInput.value.trim();
+            if (!text || isProcessing) return;
+
+            isProcessing = true;
+
+            // 1. Add user message
+            const userBubble = createUserMessage(text);
+            chatMessages.appendChild(userBubble);
+            chatInput.value = "";
+            scrollToBottom();
+
+            // 2. After 500ms, show typing indicator
+            setTimeout(function () {
+                const typingEl = createTypingIndicator();
+                chatMessages.appendChild(typingEl);
+                scrollToBottom();
+
+                // 3. After 1 second (from user message), replace typing with Luna's reply
+                setTimeout(function () {
+                    // Remove typing indicator
+                    const indicator = document.getElementById("typing-indicator");
+                    if (indicator) indicator.remove();
+
+                    // Add Luna's response
+                    const petBubble = createPetMessage(getRandomResponse());
+                    chatMessages.appendChild(petBubble);
+                    scrollToBottom();
+
+                    isProcessing = false;
+                }, 1000);
+            }, 500);
+        }
+
+        // ===== Event Listeners =====
+        sendBtn.addEventListener("click", handleSend);
+
+        chatInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter" && !e.shiftKey) {
+                e.preventDefault();
+                handleSend();
+            }
+        });
+
+        // Scroll to bottom on initial load
+        scrollToBottom();
+    })();
+
+    // 모바일 메뉴 토글 전역 함수
+    function toggleMobileMenu() {
+        const dropdown = document.getElementById('mobile-dropdown');
+        const icon = document.getElementById('mobile-menu-icon');
+        if (dropdown.classList.contains('hidden')) {
+            dropdown.classList.remove('hidden');
+            icon.textContent = 'close';
+        } else {
+            dropdown.classList.add('hidden');
+            icon.textContent = 'menu';
+        }
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', toggleMobileMenu);
+    </script>
+
+</body>
+</html>
